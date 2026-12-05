@@ -1,0 +1,275 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+  --font-display: "Patrick Hand", "Nunito", cursive, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================================================================
+   UNIFORM HAND-DRAWN WOOD & PARCHMENT UI SYSTEM
+   Outer containers use Yousuf's real stitched-wood Krita frame
+   (box_tile.png, 300x300 seamless square 9-slice, 18px border).
+   Inner buttons use matching hand-inked parchment cutouts so there
+   are ZERO cluttered double-stitched box-inside-box borders!
+   ================================================================ */
+
+/* Outer stitched-wood panels (Impact Dashboard, Modals) */
+.hd-panel {
+  border-style: solid;
+  border-width: 9px;
+  border-image-source: url('/art/ui/box_tile.png');
+  border-image-slice: 20 fill;
+  border-image-width: 9px;
+  border-image-repeat: round;
+  box-shadow: 0 12px 28px rgba(48, 26, 8, 0.22);
+}
+
+/* Outer stitched-wood floating toolbars (Top Bar, Brush Dock, Map Legend) */
+.hd-bar {
+  border-style: solid;
+  border-width: 7px;
+  border-image-source: url('/art/ui/box_tile.png');
+  border-image-slice: 20 fill;
+  border-image-width: 7px;
+  border-image-repeat: round;
+  box-shadow: 0 8px 22px rgba(48, 26, 8, 0.2);
+}
+
+/* Standalone floating wood button (e.g. Collapsed Impact tab) */
+.hd-float-btn {
+  border-style: solid;
+  border-width: 7px;
+  border-image-source: url('/art/ui/box_tile.png');
+  border-image-slice: 20 fill;
+  border-image-width: 7px;
+  border-image-repeat: round;
+  box-shadow: 0 8px 20px rgba(48, 26, 8, 0.2);
+  color: #3a200d;
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+.hd-float-btn:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+.hd-float-btn:active {
+  border-image-source: url('/art/ui/box_tile_pressed.png');
+  transform: translateY(1px);
+}
+
+/* Uniform inner hand-inked parchment buttons (no double stitched border!) */
+.hd-btn {
+  background: #fff7e4;
+  border: 2px solid #7d471d;
+  border-radius: 10px;
+  color: #3a200d;
+  box-shadow: 0 2px 0 rgba(110, 59, 22, 0.28);
+  transition: transform 0.1s ease, background-color 0.12s ease, box-shadow 0.1s ease;
+}
+
+.hd-btn:hover:not(:disabled) {
+  background: #fffcf3;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(110, 59, 22, 0.3);
+}
+
+/* Pressed / selected state — matches Yousuf's exact box_pressed.png tan! */
+.hd-btn:active:not(:disabled),
+.hd-btn-pressed {
+  background: #cfa97a;
+  border: 2px solid #5c3010;
+  border-radius: 10px;
+  color: #2b1506;
+  box-shadow: inset 0 2px 3px rgba(58, 32, 13, 0.22);
+  transform: translateY(1px);
+}
+
+/* Primary hand-inked forest green CTA (clear visual hierarchy vs secondary cream buttons) */
+.hd-btn-primary {
+  background: #24633c;
+  border: 2px solid #163f25;
+  border-radius: 10px;
+  color: #fff7e4;
+  box-shadow: 0 2px 0 rgba(22, 63, 37, 0.42);
+  transition: transform 0.1s ease, background-color 0.12s ease, box-shadow 0.1s ease;
+}
+
+.hd-btn-primary:hover:not(:disabled) {
+  background: #2b7547;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(22, 63, 37, 0.45);
+}
+
+.hd-btn-primary:active:not(:disabled) {
+  background: #1d5131;
+  box-shadow: inset 0 2px 3px rgba(15, 42, 25, 0.35);
+  transform: translateY(1px);
+}
+
+/* Clean solid parchment sub-cards inside hand-drawn wood panels */
+.hd-card {
+  background: #fff8e8;
+  border: 2px solid rgba(110, 59, 22, 0.42);
+  border-radius: 11px;
+  box-shadow: 0 2px 0 rgba(110, 59, 22, 0.14);
+}
+
+/* Crisp hand-inked parchment pins for map landmarks & floating stroke popups */
+.hd-pin {
+  background: rgba(255, 247, 228, 0.96);
+  border: 2px solid #6e3b16;
+  border-radius: 999px;
+  color: #3a200d;
+  box-shadow: 0 3px 8px rgba(48, 26, 8, 0.22);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.hd-pin:hover {
+  background: #fffcf3;
+}
+
+.art-sticker {
+  filter: drop-shadow(0 2px 3px rgba(48, 26, 8, 0.2));
+}
+
+/* Keep Leaflet attribution warm and tidy */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #e8dcc5;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  background: rgba(245, 204, 150, 0.9) !important;
+  color: #4a280e !important;
+}
+
+/* Smooth micro-animations */
+@keyframes float-up-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.94);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -40px) scale(0.96);
+  }
+}
+
+.animate-stroke-popup {
+  animation: float-up-fade 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gentle-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-gentle-pop {
+  animation: gentle-pop 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes meadow-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-meadow-bob {
+  animation: meadow-bob 3.2s ease-in-out infinite;
+}
+
+@keyframes meadow-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-meadow-hop {
+  animation: meadow-hop 1.4s ease-in-out infinite;
+}
+
+/* Warm wood-toned range slider */
+input[type="range"].wood-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #c79f6b;
+  outline: none;
+}
+
+input[type="range"].wood-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #2f7d4d;
+  border: 2.5px solid #fff7e4;
+  box-shadow: 0 2px 5px rgba(58, 32, 13, 0.35);
+  cursor: pointer;
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(111, 59, 22, 0.32);
+  border-radius: 999px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-proposal,
+  #printable-proposal * {
+    visibility: visible;
+  }
+  #printable-proposal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "app": "ReLeaf",
+  "version": "1.0",
+  "exportedAt": "2026-12-05T17:45:00.000Z",
+  "location": {
+    "id": "irhs-glenashton",
+    "name": "Iroquois Ridge HS & Glenashton Dr",
+    "address": "1123 Glenashton Dr, Oakville, ON",
+    "center": { "lat": 43.4793, "lng": -79.6877 }
+  },
+  "budgetTier": {
+    "id": "oakville-ready",
+    "name": "OakvilleReady ORCCA Pilot",
+    "funder": "HEN OakvilleReady Community Grant",
+    "budgetCad": 50000
+  },
+  "summary": {
+    "totalUpgradedSqMeters": 1480,
+    "bikeLaneMeters": 235,
+    "estimatedTreesPlanted": 48,
+    "co2KgPerYear": 3420,
+    "stormwaterLitersPerStorm": 54600,
+    "surfaceCoolingCelsius": 1.1,
+    "produceKgPerYear": 420,
+    "solarKwhPerYear": 45500,
+    "baselineCanopyPct": 19,
+    "projectedCanopyPct": 22.1,
+    "canopyGainPct": 3.1,
+    "oakvilleCanopyTargetPct": 40,
+    "totalCostCad": 168400,
+    "annualSavingsCad": 22150,
+    "paybackYears": 7.6
+  }
+}
